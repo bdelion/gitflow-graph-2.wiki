@@ -140,19 +140,77 @@ git push origin develop
 ## release 1.0.0
 ### start
 ```sh
-git flow feature start 1.0.0 --showcommands
+git flow release start 1.0.0 --showcommands
 ```
 donne
 ```sh
-git config --local gitflow.branch.feature/1.0.0.base develop
-git checkout -b feature/1.0.0 develop
-Switched to a new branch 'feature/1.0.0'
+git config --local gitflow.branch.release/1.0.0.base develop
+git checkout -b release/1.0.0 develop
+Switched to a new branch 'release/1.0.0'
 
 Summary of actions:
-- A new branch 'feature/1.0.0' was created, based on 'develop'
-- You are now on branch 'feature/1.0.0'
+- A new branch 'release/1.0.0' was created, based on 'develop'
+- You are now on branch 'release/1.0.0'
 
-Now, start committing on your feature. When done, use:
+Follow-up actions:
+- Bump the version number now!
+- Start committing last-minute fixes in preparing your release
+- When done, run:
 
-     git flow feature finish 1.0.0
+     git flow release finish '1.0.0'
+```
+### publish
+```sh
+git flow release publish --showcommands
+```
+donne
+```sh
+git fetch -q origin
+git push -u origin release/1.0.0:release/1.0.0
+Total 0 (delta 0), reused 0 (delta 0)
+remote:
+remote: Create a pull request for 'release/1.0.0' on GitHub by visiting:
+remote:      https://github.com/bdelion/gitflow-graph-2/pull/new/release/1.0.0
+remote:
+To https://github.com/bdelion/gitflow-graph-2.git
+ * [new branch]      release/1.0.0 -> release/1.0.0
+Branch 'release/1.0.0' set up to track remote branch 'release/1.0.0' from 'origin'.
+git fetch -q origin release/1.0.0
+git checkout release/1.0.0
+Already on 'release/1.0.0'
+Your branch is up to date with 'origin/release/1.0.0'.
+
+Summary of actions:
+- The remote branch 'release/1.0.0' was created or updated
+- The local branch 'release/1.0.0' was configured to track the remote branch
+- You are now on branch 'release/1.0.0'
+```
+### finish
+```sh
+git flow release finish 1.0.0
+```
+donne
+```sh
+Switched to branch 'master'
+Your branch is up to date with 'origin/master'.
+Merge made by the 'recursive' strategy.
+ README.md | 6 ++++++
+ 1 file changed, 6 insertions(+)
+Already on 'master'
+Your branch is ahead of 'origin/master' by 7 commits.
+  (use "git push" to publish your local commits)
+hint: Waiting for your editor to close the file...
+Switched to branch 'develop'
+Already up to date!
+Merge made by the 'recursive' strategy.
+To https://github.com/bdelion/gitflow-graph-2.git
+ - [deleted]         release/1.0.0
+Deleted branch release/1.0.0 (was a2d9668).
+
+Summary of actions:
+- Release branch 'release/1.0.0' has been merged into 'master'
+- The release was tagged '1.0.0'
+- Release tag '1.0.0' has been back-merged into 'develop'
+- Release branch 'release/1.0.0' has been locally deleted; it has been remotely deleted from 'origin'
+- You are now on branch 'develop'
 ```
