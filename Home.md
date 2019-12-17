@@ -132,3 +132,7 @@ Summary of actions:
 - Feature branch 'feature/issue-001' has been locally deleted; it has been remotely deleted from 'origin'
 - You are now on branch 'develop'
 ```
+puis publication :
+```sh
+git push origin develop
+```
