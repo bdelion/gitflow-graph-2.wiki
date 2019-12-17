@@ -108,3 +108,27 @@ Summary of actions:
 - The local branch 'feature/issue-001' was configured to track the remote branch
 - You are now on branch 'feature/issue-001'
 ```
+### finish
+```sh
+git flow feature finish --showcommands
+```
+donne :
+```sh
+git fetch -q origin feature/issue-001
+git checkout develop
+Switched to branch 'develop'
+git merge --no-ff feature/issue-001
+Merge made by the 'recursive' strategy.
+ README.md | 4 ++++
+ 1 file changed, 4 insertions(+)
+git push origin :feature/issue-001
+To https://github.com/bdelion/gitflow-graph-2.git
+ - [deleted]         feature/issue-001
+git branch -d feature/issue-001
+Deleted branch feature/issue-001 (was a4511fd).
+
+Summary of actions:
+- The feature branch 'feature/issue-001' was merged into 'develop'
+- Feature branch 'feature/issue-001' has been locally deleted; it has been remotely deleted from 'origin'
+- You are now on branch 'develop'
+```
