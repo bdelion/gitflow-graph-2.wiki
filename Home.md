@@ -59,3 +59,22 @@ et on a la config locale suivante :
 [gitflow "path"]
 	hooks = D:/1010 - Developpement/Git/gitflow-graph-2/.git/hooks
 ```
+
+## issue-001
+```sh
+git flow feature start issue-001 --showcommands
+```
+donne :
+```sh 
+git config --local gitflow.branch.feature/issue-001.base develop
+git checkout -b feature/issue-001 develop
+Switched to a new branch 'feature/issue-001'
+
+Summary of actions:
+- A new branch 'feature/issue-001' was created, based on 'develop'
+- You are now on branch 'feature/issue-001'
+
+Now, start committing on your feature. When done, use:
+
+     git flow feature finish issue-001
+```
