@@ -136,3 +136,23 @@ puis publication :
 ```sh
 git push origin develop
 ```
+
+## release 1.0.0
+### start
+```sh
+git flow feature start 1.0.0 --showcommands
+```
+donne
+```sh
+git config --local gitflow.branch.feature/1.0.0.base develop
+git checkout -b feature/1.0.0 develop
+Switched to a new branch 'feature/1.0.0'
+
+Summary of actions:
+- A new branch 'feature/1.0.0' was created, based on 'develop'
+- You are now on branch 'feature/1.0.0'
+
+Now, start committing on your feature. When done, use:
+
+     git flow feature finish 1.0.0
+```
