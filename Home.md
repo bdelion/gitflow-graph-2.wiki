@@ -214,3 +214,10 @@ Summary of actions:
 - Release branch 'release/1.0.0' has been locally deleted; it has been remotely deleted from 'origin'
 - You are now on branch 'develop'
 ```
+puis publication :
+```sh
+git push origin develop
+git checkout master
+git push origin master
+git push --tags
+```
